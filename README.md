@@ -63,6 +63,7 @@ docker compose up -d --build
 - `DB_USER`
 - `DB_PASSWORD`
 - `DB_NAME`
+- `DB_SCHEMA` (defaults to `public` when empty)
 - `REDIS_PASSWORD`
 - `JWT_SECRET`
 - `DEFAULT_ADMIN_USERNAME`

@@ -16,10 +16,14 @@ var DB *gorm.DB
 
 func Init() error {
 	cfg := config.Get().Database
+	schema := cfg.Schema
+	if schema == "" {
+		schema = "public"
+	}
 
 	dsn := fmt.Sprintf(
-		"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s",
-		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.DBName, cfg.SSLMode,
+		"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s search_path=%s",
+		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.DBName, cfg.SSLMode, schema,
 	)
 
 	var gormConfig *gorm.Config
