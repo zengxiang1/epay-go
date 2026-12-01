@@ -5,7 +5,10 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"github.com/go-pay/gopay"
 	"github.com/go-pay/gopay/alipay"
@@ -55,6 +58,15 @@ func NewAlipayAdapter(configJSON json.RawMessage) (PaymentAdapter, error) {
 		// cert_mode -> is_prod/sign_type (无法可靠推断，保持默认即可)
 		if _, ok := m["sign_type"]; !ok {
 			m["sign_type"] = "RSA2"
+		}
+		// The admin channel form stores select values as strings. Convert
+		// is_prod so it can be decoded into AlipayConfig.IsProd (bool).
+		if value, ok := m["is_prod"].(string); ok {
+			isProd, err := strconv.ParseBool(strings.TrimSpace(value))
+			if err != nil {
+				return nil, fmt.Errorf("is_prod must be true or false: %w", err)
+			}
+			m["is_prod"] = isProd
 		}
 		b, _ := json.Marshal(m)
 		configJSON = b
