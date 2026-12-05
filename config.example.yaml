@@ -10,12 +10,13 @@ database:
   password: your_password_here
   dbname: epay
   sslmode: disable
+  schema: public
 
 redis:
   host: localhost
   port: 6379
   password: ""
-  db: 0
+  db: 1
 
 jwt:
   secret: your_jwt_secret_here_change_in_production
